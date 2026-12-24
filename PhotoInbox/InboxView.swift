@@ -2,6 +2,7 @@ import SwiftUI
 
 struct InboxView: View {
     @EnvironmentObject var store: PhotoStore
+    @Binding var selection: Int
 
     private var pending: Int { store.recentAssets.count + store.screenshotAssets.count }
 
@@ -41,12 +42,18 @@ struct InboxView: View {
                         }
                     }
 
-                    entry(icon: "photo.fill", title: "新照片",
-                          sub: "最近 30 天 \(store.recentAssets.count) 张")
-                    entry(icon: "rectangle.stack.fill", title: "连拍组 · \(store.burstGroups.count) 组",
-                          sub: "拖分界线对比，选最佳")
-                    entry(icon: "doc.text.fill", title: "截图",
-                          sub: "\(store.screenshotAssets.count) 张，多为取件码和订单")
+                    Button { selection = 1 } label: {
+                        entry(icon: "photo.fill", title: "新照片",
+                              sub: "最近 30 天 \(store.recentAssets.count) 张")
+                    }.buttonStyle(.plain)
+                    Button { selection = 2 } label: {
+                        entry(icon: "rectangle.stack.fill", title: "连拍组 · \(store.burstGroups.count) 组",
+                              sub: "拖分界线对比，选最佳")
+                    }.buttonStyle(.plain)
+                    Button { selection = 1 } label: {
+                        entry(icon: "doc.text.fill", title: "截图",
+                              sub: "\(store.screenshotAssets.count) 张，多为取件码和订单")
+                    }.buttonStyle(.plain)
 
                     GlassCard {
                         VStack(alignment: .leading, spacing: 6) {

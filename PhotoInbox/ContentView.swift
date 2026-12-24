@@ -3,23 +3,29 @@ import Photos
 
 struct ContentView: View {
     @EnvironmentObject var store: PhotoStore
+    @State private var selection = 0
 
     var body: some View {
         Group {
             switch store.authorization {
             case .authorized, .limited:
-                TabView {
-                    InboxView()
+                TabView(selection: $selection) {
+                    InboxView(selection: $selection)
                         .tabItem { Label("收件箱", systemImage: "tray.full.fill") }
+                        .tag(0)
                     SwipeView()
                         .tabItem { Label("滑动", systemImage: "rectangle.stack.fill") }
+                        .tag(1)
                     BurstView()
                         .tabItem { Label("连拍PK", systemImage: "trophy.fill") }
+                        .tag(2)
                     TrashView()
                         .tabItem { Label("待删箱", systemImage: "trash.fill") }
                         .badge(store.trashIDs.count)
+                        .tag(3)
                     WidgetView()
                         .tabItem { Label("小组件", systemImage: "square.grid.2x2.fill") }
+                        .tag(4)
                 }
                 .tint(Theme.accent)
             case .denied, .restricted:
