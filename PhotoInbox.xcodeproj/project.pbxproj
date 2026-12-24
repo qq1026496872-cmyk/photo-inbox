@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B00000000000000000000001 /* PhotoInboxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000001 /* PhotoInboxApp.swift */; };
-		B00000000000000000000002 /* PhotoSwipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000002 /* PhotoSwipeView.swift */; };
+		B00000000000000000000002 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000002 /* PhotoStore.swift */; };
 		B00000000000000000000003 /* SwipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000003 /* SwipeView.swift */; };
 		B00000000000000000000004 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000004 /* Theme.swift */; };
 		B00000000000000000000005 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000005 /* ContentView.swift */; };
@@ -20,7 +20,7 @@
 
 /* Begin PBXFileReference section */
 		100000000000000000000001 /* PhotoInboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoInboxApp.swift; sourceTree = "<group>"; };
-		100000000000000000000002 /* PhotoSwipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSwipeView.swift; sourceTree = "<group>"; };
+		100000000000000000000002 /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
 		100000000000000000000003 /* SwipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeView.swift; sourceTree = "<group>"; };
 		100000000000000000000004 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		100000000000000000000005 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -54,7 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				100000000000000000000001 /* PhotoInboxApp.swift */,
-				100000000000000000000002 /* PhotoSwipeView.swift */,
+				100000000000000000000002 /* PhotoStore.swift */,
 				100000000000000000000003 /* SwipeView.swift */,
 				100000000000000000000004 /* Theme.swift */,
 				100000000000000000000005 /* ContentView.swift */,
@@ -143,7 +143,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00000000000000000000001 /* PhotoInboxApp.swift in Sources */,
-				B00000000000000000000002 /* PhotoSwipeView.swift in Sources */,
+				B00000000000000000000002 /* PhotoStore.swift in Sources */,
 				B00000000000000000000003 /* SwipeView.swift in Sources */,
 				B00000000000000000000004 /* Theme.swift in Sources */,
 				B00000000000000000000005 /* ContentView.swift in Sources */,
@@ -174,7 +174,7 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -196,7 +196,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -217,7 +217,7 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "相册收件箱只在本机读取你的照片，帮你滑动整理；删除前会先放进待删箱，由你确认后才真删。照片不会上传。";
 				INFOPLIST_KEY_CFBundleDisplayName = "相册收件箱";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -241,7 +241,7 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "相册收件箱只在本机读取你的照片，帮你滑动整理；删除前会先放进待删箱，由你确认后才真删。照片不会上传。";
 				INFOPLIST_KEY_CFBundleDisplayName = "相册收件箱";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

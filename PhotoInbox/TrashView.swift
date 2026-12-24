@@ -59,7 +59,7 @@ struct TrashView: View {
                             if deleting { ProgressView() }
                             else { Text("确认删除 \(store.trashAssets.count) 张") }
                         }
-                        .buttonStyle(.glassProminent)
+                        .buttonStyle(.borderedProminent)
                         .tint(Theme.danger)
                         .frame(maxWidth: .infinity)
                         .disabled(deleting)
