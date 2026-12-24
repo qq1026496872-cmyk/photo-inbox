@@ -51,7 +51,7 @@ struct SwipeView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
-                .frame(maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 HStack(spacing: 18) {
                     roundButton(icon: "xmark", color: Theme.danger, size: 62) { act(-1) }

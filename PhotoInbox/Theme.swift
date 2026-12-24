@@ -46,16 +46,17 @@ struct AssetImage: View {
     @State private var image: UIImage?
 
     var body: some View {
-        ZStack {
-            Color.white.opacity(0.06)
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                ProgressView().tint(Theme.accent)
+        Color.white.opacity(0.06)
+            .overlay {
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    ProgressView().tint(Theme.accent)
+                }
             }
-        }
+            .clipped()
         .task(id: asset.localIdentifier) {
             image = await store.image(for: asset, size: targetSize)
         }
