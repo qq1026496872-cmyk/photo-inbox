@@ -39,7 +39,7 @@ struct BurstView: View {
                             if groupIndex < store.burstGroups.count - 1 { groupIndex += 1 }
                             store.reload()
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.glassProminent)
                         .tint(Theme.accent)
                         .frame(maxWidth: .infinity)
                         Text("推荐依据：分辨率与清晰度。只建议，你说了算。")

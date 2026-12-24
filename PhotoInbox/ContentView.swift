@@ -58,12 +58,12 @@ struct PermissionView: View {
                             UIApplication.shared.open(url)
                         }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glassProminent)
                 } else {
                     Button("授权相册，开始整理") {
                         Task { await store.requestAccess() }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glassProminent)
                     .tint(Theme.accent)
                 }
             }
