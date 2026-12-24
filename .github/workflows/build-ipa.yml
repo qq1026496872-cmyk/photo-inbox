@@ -1,0 +1,33 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build (no code signing)
+        run: |
+          set -euo pipefail
+          xcodebuild -project PhotoInbox.xcodeproj -scheme PhotoInbox \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/PhotoInbox.app"
+          rm -rf Payload PhotoInbox-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry PhotoInbox-unsigned.ipa Payload
+          ls -lh PhotoInbox-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoInbox-unsigned-ipa
+          path: PhotoInbox-unsigned.ipa
+          if-no-files-found: error
